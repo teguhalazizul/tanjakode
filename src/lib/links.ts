@@ -9,3 +9,6 @@ export const waDisplay = (number: string) =>
 
 export const socialLinks = (s: Settings) =>
   [["Instagram", s.instagram], ["TikTok", s.tiktok], ["YouTube", s.youtube], ["LinkedIn", s.linkedin]].filter(([, url]) => url);
+
+/** https://www.linkedin.com/in/tanjakode/ -> @tanjakode */
+export const handle = (url: string) => `@${url.split("?")[0].replace(/\/+$/, "").split("/").pop()!.replace(/^@/, "")}`;

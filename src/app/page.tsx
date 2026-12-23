@@ -7,10 +7,10 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Climb, Float, Motion, Reveal, RiseTitle, ScrollLine } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
+import { brandGraph, ldJson } from "@/lib/brand";
 import { getContent } from "@/lib/content";
-import { SITE_URL } from "@/lib/env";
 import { landingFor, MAIN_LANDINGS } from "@/lib/landings";
-import { socialLinks, waDisplay, waLink } from "@/lib/links";
+import { waDisplay, waLink } from "@/lib/links";
 import type { Service } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -37,16 +37,11 @@ export default async function Home() {
   }, []);
   const web = projects.filter((p) => p.platform !== "Android" && p.images[0]).at(-1);
   const app = projects.find((p) => p.platform === "Android" && p.images[0]);
-  const socials = socialLinks(s);
-  const jsonLd = {
-    "@context": "https://schema.org", "@type": "ProfessionalService", name: "Tanjakode", url: SITE_URL, logo: `${SITE_URL}/icon-512.png`,
-    image: `${SITE_URL}/og.png`, description: s.seo_description, telephone: `+${s.whatsapp}`, areaServed: ["Batam", "Pekanbaru"], knowsLanguage: "id",
-    makesOffer: services.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.title, description: x.description } })), sameAs: socials.map(([, url]) => url),
-  };
+  const jsonLd = { "@context": "https://schema.org", "@graph": brandGraph(s, services) };
 
   return (
     <Motion>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
       <Header whatsapp={wa} />
       <main id="atas">
         <section className="on-dark relative overflow-hidden bg-navy pt-[72px]">

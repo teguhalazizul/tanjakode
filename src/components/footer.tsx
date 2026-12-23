@@ -13,10 +13,11 @@ export function Footer({ settings }: { settings: Settings }) {
       </div>
       <div className="flex flex-col gap-y-1">
       <ul className="flex flex-wrap gap-x-7 gap-y-2">
+        <li><a href="/tentang" className="inline-block py-2 text-muted-dark hover:text-ivory">Tentang Tanjakode</a></li>
         {MAIN_LANDINGS.map((l) => <li key={l.slug}><a href={`/${l.slug}`} className="inline-block py-2 text-muted-dark hover:text-ivory">{l.name}</a></li>)}
       </ul>
       <ul className="flex flex-wrap gap-x-7 gap-y-2">
-        {socials.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-muted-dark hover:text-ivory">{label}</a></li>)}
+        {socials.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="me noopener noreferrer" className="inline-block py-2 text-muted-dark hover:text-ivory">{label}</a></li>)}
       </ul>
       </div>
       <p className="whitespace-nowrap text-sm text-muted-dark">© {new Date().getFullYear()} Tanjakode</p>

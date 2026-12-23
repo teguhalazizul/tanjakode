@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Float, Motion, Reveal, RiseTitle } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
+import { ldJson, ORG_ID } from "@/lib/brand";
 import { getContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/env";
 import { LANDINGS } from "@/lib/landings";
@@ -39,14 +40,14 @@ export default async function LandingPage({ params }: Props) {
   const others = LANDINGS.filter((x) => x.slug !== l.slug);
   const jsonLd = [{
     "@context": "https://schema.org", "@type": "Service", name: l.name, serviceType: l.name, description: l.description, url: `${SITE_URL}/${l.slug}`,
-    areaServed: ["Batam", "Pekanbaru"], provider: { "@type": "ProfessionalService", name: "Tanjakode", url: SITE_URL, telephone: `+${s.whatsapp}`, image: `${SITE_URL}/og.png` },
+    areaServed: ["Batam", "Pekanbaru"], provider: { "@type": "ProfessionalService", "@id": ORG_ID, name: "Tanjakode", url: `${SITE_URL}/`, telephone: `+${s.whatsapp}`, image: `${SITE_URL}/og.png` },
   }, {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [{ "@type": "ListItem", position: 1, name: "Tanjakode", item: SITE_URL }, { "@type": "ListItem", position: 2, name: l.name, item: `${SITE_URL}/${l.slug}` }],
   }];
   return (
     <Motion>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
       <Header whatsapp={wa} />
       <main id="atas">
         <section className="on-dark bg-navy pt-[72px]">
