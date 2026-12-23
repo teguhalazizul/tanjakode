@@ -9,7 +9,7 @@ import { Climb, Float, Motion, Reveal, RiseTitle, ScrollLine } from "@/component
 import { ProjectCard } from "@/components/project-card";
 import { getContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/env";
-import { LANDINGS } from "@/lib/landings";
+import { landingFor, MAIN_LANDINGS } from "@/lib/landings";
 import { socialLinks, waDisplay, waLink } from "@/lib/links";
 import type { Service } from "@/lib/types";
 
@@ -97,25 +97,29 @@ export default async function Home() {
             <Reveal className="mb-14 max-w-3xl lg:mb-20">
               <h2 className="title">Jasa pembuatan aplikasi, website, dan sistem untuk usaha Anda.</h2>
               <div className="mt-7 flex flex-wrap gap-3">
-                {LANDINGS.map((l) => <a key={l.slug} href={`/${l.slug}`} className="btn btn-ghost">{l.name}</a>)}
+                {MAIN_LANDINGS.map((l) => <a key={l.slug} href={`/${l.slug}`} className="btn btn-ghost">{l.name}</a>)}
               </div>
             </Reveal>
             {groups.map((group) => (
               <div key={group.name} className="grid gap-x-12 gap-y-4 border-t-2 border-navy py-8 lg:grid-cols-[260px_1fr] lg:py-10">
                 <h3 className="text-xl font-bold lg:sticky lg:top-28 lg:self-start">{group.name}</h3>
                 <ul className="grid gap-x-10 md:grid-cols-2">
-                  {group.items.map((item) => (
-                    <li key={item.id} className="border-b border-line last:border-0 md:[&:nth-last-child(2):nth-child(odd)]:border-0">
-                      <a href={waLink(s.whatsapp, `${s.whatsapp_text}${item.title}.`)} target="_blank" rel="noopener noreferrer" className="group flex h-full gap-4 py-5">
-                        <span className="pt-1 font-mono text-sm font-medium text-teal">{String(item.n).padStart(2, "0")}</span>
-                        <span className="flex-1">
-                          <span className="block font-head text-lg font-bold leading-snug text-navy transition-colors group-hover:text-teal">{item.title}</span>
-                          <span className="mt-1 block leading-relaxed text-muted">{item.description}</span>
-                        </span>
-                        <ArrowUpRight aria-label="Tanya lewat WhatsApp" className="mt-1 size-5 shrink-0 text-teal opacity-40 transition duration-300 ease-climb group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100" />
-                      </a>
-                    </li>
-                  ))}
+                  {group.items.map((item) => {
+                    const page = landingFor(item.title);
+                    const link = page ? { href: `/${page.slug}` } : { href: waLink(s.whatsapp, `${s.whatsapp_text}${item.title}.`), target: "_blank", rel: "noopener noreferrer" };
+                    return (
+                      <li key={item.id} className="border-b border-line last:border-0 md:[&:nth-last-child(2):nth-child(odd)]:border-0">
+                        <a {...link} className="group flex h-full gap-4 py-5">
+                          <span className="pt-1 font-mono text-sm font-medium text-teal">{String(item.n).padStart(2, "0")}</span>
+                          <span className="flex-1">
+                            <span className="block font-head text-lg font-bold leading-snug text-navy transition-colors group-hover:text-teal">{item.title}</span>
+                            <span className="mt-1 block leading-relaxed text-muted">{item.description}</span>
+                          </span>
+                          <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-teal opacity-40 transition duration-300 ease-climb group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100" />
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

@@ -1,12 +1,18 @@
+import { LAYANAN } from "./landings-layanan";
+
 export type Landing = {
-  slug: string; name: string; title: string; description: string; heading: string; intro: string; wa: string; android: boolean;
+  slug: string; name: string; title: string; description: string; heading: string; intro: string; wa: string;
+  /** Judul layanan di dashboard yang diarahkan ke halaman ini. */
+  service?: string;
+  /** Judul portofolio yang relevan. */
+  work: string[]; pains?: string[];
   offerTitle: string; offers: [string, string][]; prepTitle: string; prep: string[]; faqs: [string, string][];
 };
 
 /** Halaman khusus untuk kata yang sering dicari orang di Google. */
-export const LANDINGS: Landing[] = [
+const UMUM: Landing[] = [
   {
-    slug: "jasa-pembuatan-website", name: "Jasa pembuatan website", android: false, wa: "jasa pembuatan website.",
+    slug: "jasa-pembuatan-website", name: "Jasa pembuatan website", work: ["Pengaduan Fasilitas Gedung", "Sistem Internal Perusahaan"], wa: "jasa pembuatan website.",
     title: "Jasa Pembuatan Website Batam & Pekanbaru | Tanjakode",
     description: "Jasa pembuatan website di Batam & Pekanbaru: company profile, landing page, toko online, dan sistem berbasis web. Isi website bisa Anda ubah sendiri.",
     heading: "Jasa pembuatan website di Batam & Pekanbaru",
@@ -29,7 +35,7 @@ export const LANDINGS: Landing[] = [
     ],
   },
   {
-    slug: "jasa-pembuatan-aplikasi", name: "Jasa pembuatan aplikasi", android: true, wa: "jasa pembuatan aplikasi.",
+    slug: "jasa-pembuatan-aplikasi", name: "Jasa pembuatan aplikasi", work: ["Aplikasi Stok Gudang", "Aplikasi Hitung Fisik Stok", "Pencatatan & Prediksi Panen"], wa: "jasa pembuatan aplikasi.",
     title: "Jasa Pembuatan Aplikasi Batam & Pekanbaru | Tanjakode",
     description: "Jasa pembuatan aplikasi di Batam & Pekanbaru: aplikasi Android, kasir (POS), stok gudang, absensi, CRM, dan ERP yang mengikuti alur kerja usaha Anda.",
     heading: "Jasa pembuatan aplikasi di Batam & Pekanbaru",
@@ -52,3 +58,8 @@ export const LANDINGS: Landing[] = [
     ],
   },
 ];
+
+export const LANDINGS: Landing[] = [...UMUM, ...LAYANAN];
+/** Yang ditampilkan sebagai tombol di beranda dan footer. */
+export const MAIN_LANDINGS = [...UMUM, LAYANAN[0]];
+export const landingFor = (service: string) => LANDINGS.find((l) => l.service === service);

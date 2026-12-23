@@ -35,12 +35,15 @@ export default async function LandingPage({ params }: Props) {
   const l = await find(params);
   const { settings: s, projects } = await getContent();
   const wa = waLink(s.whatsapp, `${s.whatsapp_text}${l.wa}`);
-  const work = projects.filter((p) => (p.platform === "Android") === l.android);
-  const other = LANDINGS.find((x) => x.slug !== l.slug)!;
-  const jsonLd = {
+  const work = projects.filter((p) => l.work.includes(p.title));
+  const others = LANDINGS.filter((x) => x.slug !== l.slug);
+  const jsonLd = [{
     "@context": "https://schema.org", "@type": "Service", name: l.name, serviceType: l.name, description: l.description, url: `${SITE_URL}/${l.slug}`,
     areaServed: ["Batam", "Pekanbaru"], provider: { "@type": "ProfessionalService", name: "Tanjakode", url: SITE_URL, telephone: `+${s.whatsapp}`, image: `${SITE_URL}/og.png` },
-  };
+  }, {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [{ "@type": "ListItem", position: 1, name: "Tanjakode", item: SITE_URL }, { "@type": "ListItem", position: 2, name: l.name, item: `${SITE_URL}/${l.slug}` }],
+  }];
   return (
     <Motion>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -58,6 +61,16 @@ export default async function LandingPage({ params }: Props) {
             </Float>
           </div>
         </section>
+        {l.pains && (
+          <section className="border-b border-line">
+            <div className="wrap grid gap-8 py-14 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:py-16">
+              <h2 className="text-2xl font-extrabold tracking-tight">Cocok kalau Anda mengalami ini</h2>
+              <ul className="space-y-3 text-lg">
+                {l.pains.map((x) => <li key={x} className="border-l-2 border-teal pl-5">{x}</li>)}
+              </ul>
+            </div>
+          </section>
+        )}
         <section className="py-20 lg:py-28">
           <div className="wrap">
             <Reveal><h2 className="title">{l.offerTitle}</h2></Reveal>
@@ -105,8 +118,13 @@ export default async function LandingPage({ params }: Props) {
             <h2 className="title max-w-3xl !text-ivory">Ceritakan kebutuhan Anda, kami bantu pilihkan.</h2>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-bright">Tanya lewat WhatsApp</a>
-              <a href={`/${other.slug}`} className="btn btn-ghost-dark">Lihat {other.name.toLowerCase()}</a>
             </div>
+            <nav aria-label="Layanan lain" className="mt-20">
+              <h2 className="text-lg font-bold !text-ivory">Layanan lain</h2>
+              <ul className="mt-4 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                {others.map((x) => <li key={x.slug}><a href={`/${x.slug}`} className="inline-block py-2 text-muted-dark hover:text-ivory">{x.name}</a></li>)}
+              </ul>
+            </nav>
           </div>
           <Footer settings={s} />
         </section>
