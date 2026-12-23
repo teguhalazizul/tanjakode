@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const LINKS = [["Layanan", "#layanan"], ["Portofolio", "#portofolio"], ["Cara kerja", "#cara-kerja"], ["Tanya jawab", "#tanya-jawab"]];
+const LINKS = [["Layanan", "/#layanan"], ["Portofolio", "/#portofolio"], ["Cara kerja", "/#cara-kerja"], ["Tanya jawab", "/#tanya-jawab"]];
 
 export function Header({ whatsapp }: { whatsapp: string }) {
   const [open, setOpen] = useState(false);
@@ -19,7 +19,7 @@ export function Header({ whatsapp }: { whatsapp: string }) {
   return (
     <header className={`on-dark fixed inset-x-0 top-0 z-50 border-b bg-navy transition-colors duration-300 ${scrolled || open ? "border-navy-line" : "border-transparent"}`}>
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
-        <a href="#atas" aria-label="Tanjakode, ke atas halaman" onClick={() => setOpen(false)}>
+        <a href="/#atas" aria-label="Tanjakode, beranda" onClick={() => setOpen(false)}>
           <Image src="/brand/tanjakode-lockup-reverse.svg" alt="Tanjakode" width={168} height={36} unoptimized preload className="h-9 w-auto" />
         </a>
         <nav aria-label="Menu utama" className="hidden items-center gap-8 lg:flex">

@@ -1,14 +1,17 @@
-import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
 import { Browser, Phone } from "@/components/devices";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Climb, Float, Motion, Reveal, RiseTitle, ScrollLine } from "@/components/motion";
+import { ProjectCard } from "@/components/project-card";
 import { getContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/env";
-import { waDisplay, waLink } from "@/lib/links";
-import type { Project, Service } from "@/lib/types";
+import { LANDINGS } from "@/lib/landings";
+import { socialLinks, waDisplay, waLink } from "@/lib/links";
+import type { Service } from "@/lib/types";
 
 export const revalidate = 3600;
 
@@ -23,26 +26,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function Stage({ project }: { project: Project }) {
-  const shots = project.images.slice(0, 2);
-  if (project.platform === "Android") {
-    return (
-      <div className="flex h-[380px] items-start justify-center gap-5 overflow-hidden px-6 pt-10 sm:h-[440px] lg:h-full">
-        {shots.map((src, i) => (
-          <Phone key={src} src={src} alt={`Tampilan ${project.title}, layar ${i + 1}`} className={`w-[46%] max-w-[230px] shrink-0 ${i ? "mt-14" : ""}`} />
-        ))}
-      </div>
-    );
-  }
-  return (
-    <div className="flex h-full flex-col justify-center gap-5 p-6 sm:p-9">
-      {shots.map((src, i) => (
-        <Browser key={src} src={src} alt={`Tampilan ${project.title}, layar ${i + 1}`} className={shots.length > 1 ? (i ? "ml-[8%] w-[92%] max-h-[230px]" : "w-[92%] max-h-[230px]") : ""} />
-      ))}
-    </div>
-  );
-}
-
 export default async function Home() {
   const { settings: s, services, projects, clients, faqs } = await getContent();
   const wa = waLink(s.whatsapp, `${s.whatsapp_text}layanan Anda.`);
@@ -54,10 +37,11 @@ export default async function Home() {
   }, []);
   const web = projects.filter((p) => p.platform !== "Android" && p.images[0]).at(-1);
   const app = projects.find((p) => p.platform === "Android" && p.images[0]);
-  const socials = [["Instagram", s.instagram], ["TikTok", s.tiktok], ["YouTube", s.youtube], ["LinkedIn", s.linkedin]].filter(([, url]) => url);
+  const socials = socialLinks(s);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "ProfessionalService", name: "Tanjakode", url: SITE_URL, logo: `${SITE_URL}/icon-512.png`,
-    image: `${SITE_URL}/og.png`, description: s.seo_description, telephone: `+${s.whatsapp}`, areaServed: s.location, sameAs: socials.map(([, url]) => url),
+    image: `${SITE_URL}/og.png`, description: s.seo_description, telephone: `+${s.whatsapp}`, areaServed: ["Batam", "Pekanbaru"], knowsLanguage: "id",
+    makesOffer: services.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.title, description: x.description } })), sameAs: socials.map(([, url]) => url),
   };
 
   return (
@@ -111,7 +95,10 @@ export default async function Home() {
         <section id="layanan" className="py-24 lg:py-32">
           <div className="wrap">
             <Reveal className="mb-14 max-w-3xl lg:mb-20">
-              <h2 className="title">{services.length} layanan, dari website sampai sistem yang dibuat khusus.</h2>
+              <h2 className="title">Jasa pembuatan aplikasi, website, dan sistem untuk usaha Anda.</h2>
+              <div className="mt-7 flex flex-wrap gap-3">
+                {LANDINGS.map((l) => <a key={l.slug} href={`/${l.slug}`} className="btn btn-ghost">{l.name}</a>)}
+              </div>
             </Reveal>
             {groups.map((group) => (
               <div key={group.name} className="grid gap-x-12 gap-y-4 border-t-2 border-navy py-8 lg:grid-cols-[260px_1fr] lg:py-10">
@@ -144,19 +131,7 @@ export default async function Home() {
               </Reveal>
               <div className="space-y-6">
                 {projects.map((p, i) => (
-                  <article key={p.id} style={{ "--i": i } as React.CSSProperties} className="stack-card grid overflow-hidden rounded-lg border border-line bg-raised lg:h-[540px] lg:grid-cols-[1fr_1.25fr]">
-                    <div className="flex flex-col p-7 sm:p-10">
-                      <p className="text-sm font-medium text-teal">{p.platform}{p.client_label && ` untuk ${p.client_label.charAt(0).toLowerCase()}${p.client_label.slice(1)}`}</p>
-                      <h3 className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-3xl">{p.title}</h3>
-                      <p className="mt-4 leading-relaxed text-muted">{p.need}</p>
-                      <ul className="mt-6 space-y-2.5">
-                        {p.points.map((point) => (
-                          <li key={point} className="flex gap-3 leading-snug"><Check aria-hidden="true" className="mt-0.5 size-[18px] shrink-0 text-teal" strokeWidth={2.5} />{point}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className={`min-h-0 overflow-hidden ${i % 2 ? "bg-teal" : "bg-navy"}`}><Stage project={p} /></div>
-                  </article>
+                  <ProjectCard key={p.id} project={p} index={i} />
                 ))}
               </div>
             </div>
@@ -219,16 +194,7 @@ export default async function Home() {
             </div>
             <Reveal className="relative rounded-lg bg-ivory p-6 sm:p-10"><ContactForm services={services.map((x) => x.title)} whatsapp={wa} /></Reveal>
           </div>
-          <footer className="wrap mt-24 flex flex-col gap-8 border-t border-navy-line py-10 md:flex-row md:items-center md:justify-between">
-            <div>
-              <Image src="/brand/tanjakode-lockup-reverse.svg" alt="Tanjakode" width={150} height={32} unoptimized className="h-8 w-auto" />
-              <p className="mt-3 font-mono text-sm font-medium text-bright">^ saatnya menanjak</p>
-            </div>
-            <ul className="flex flex-wrap gap-x-7 gap-y-2">
-              {socials.map(([label, url]) => <li key={label}><a href={url} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-muted-dark hover:text-ivory">{label}</a></li>)}
-            </ul>
-            <p className="text-sm text-muted-dark">© {new Date().getFullYear()} Tanjakode</p>
-          </footer>
+          <Footer settings={s} />
         </section>
       </main>
     </Motion>
