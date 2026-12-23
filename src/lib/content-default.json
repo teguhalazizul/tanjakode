@@ -1,0 +1,58 @@
+{
+  "settings": {
+    "hero_title": "Saatnya bisnis Anda menanjak.",
+    "hero_text": "Tanjakode adalah Software House di Batam & Pekanbaru. Kami membangun website, ERP, CRM, aplikasi kasir, dan sistem custom yang mengikuti cara kerja Anda.",
+    "whatsapp": "6285185718243",
+    "whatsapp_text": "Halo Tanjakode, saya ingin bertanya tentang ",
+    "email": "",
+    "location": "Batam & Pekanbaru",
+    "instagram": "https://www.instagram.com/tanjakode/",
+    "tiktok": "https://www.tiktok.com/@tanjakode",
+    "youtube": "https://www.youtube.com/@tanjakode",
+    "linkedin": "https://www.linkedin.com/in/tanjakode/",
+    "seo_title": "Tanjakode | Software House Batam & Pekanbaru",
+    "seo_description": "Software House di Batam & Pekanbaru. Kami membangun website, ERP, CRM, aplikasi kasir (POS), aplikasi Android, dan sistem custom untuk bisnis Anda.",
+    "steps": [
+      { "title": "Cerita", "text": "Ceritakan alur kerja dan kendala Anda. Belum tahu butuh sistem apa juga tidak masalah." },
+      { "title": "Rancang", "text": "Kami susun ruang lingkup, tampilan, jadwal, dan biaya dalam penawaran tertulis." },
+      { "title": "Bangun", "text": "Sistem dikerjakan bertahap. Anda melihat hasilnya dan memberi masukan di setiap tahap." },
+      { "title": "Pakai", "text": "Sistem dipasang, tim Anda kami dampingi, lalu dirapikan dari pemakaian nyata." }
+    ]
+  },
+  "services": [
+    ["Website & aplikasi", "Website Company Profile & Landing Page", "Tampil profesional dan mudah ditemukan calon pelanggan."],
+    ["Website & aplikasi", "Toko Online & Katalog Produk", "Tampilkan produk dan terima pesanan kapan saja."],
+    ["Website & aplikasi", "Aplikasi Android Custom", "Scan QR, stock opname, dan aplikasi lapangan langsung dari HP."],
+    ["Sistem perusahaan", "ERP", "Satukan pembelian, gudang, produksi, penjualan, dan HR."],
+    ["Sistem perusahaan", "Sistem Internal Perusahaan", "Inventory, HR, approval, QC, hingga label produksi."],
+    ["Sistem perusahaan", "CRM", "Pantau pelanggan, follow-up, dan penjualan tim Anda."],
+    ["Sistem perusahaan", "Absensi & Penggajian", "Kehadiran, lembur, dan slip gaji terhitung otomatis."],
+    ["Sistem per bidang usaha", "Aplikasi Kasir (POS) & Stok", "Transaksi, stok, dan laporan penjualan dalam satu sistem."],
+    ["Sistem per bidang usaha", "Restoran & Kafe", "Pesan lewat QR meja, layar dapur, dan stok bahan."],
+    ["Sistem per bidang usaha", "Laundry", "Kelola order, status cucian, nota, dan antar-jemput."],
+    ["Sistem per bidang usaha", "Bengkel & Servis", "Antrean, sparepart, riwayat kendaraan, dan pengingat servis."],
+    ["Sistem per bidang usaha", "Booking & Reservasi", "Jadwal dan pemesanan untuk travel, rental, lapangan, dan salon."],
+    ["Sistem per bidang usaha", "Kos, Kontrakan & Properti", "Data penyewa, tagihan, dan pengingat jatuh tempo."],
+    ["Sistem per bidang usaha", "Klinik", "Antrean pasien, jadwal dokter, dan stok obat."],
+    ["Sistem per bidang usaha", "Sekolah, Kursus & Organisasi", "Kelola data anggota, jadwal, pembayaran, dan kegiatan."],
+    ["Sistem custom", "Sistem Custom", "Punya kebutuhan lain? Ceritakan, kami bangun sesuai alur bisnis Anda."]
+  ],
+  "projects": [
+    { "title": "Sistem Internal Perusahaan", "platform": "Web", "client_label": "Salah satu PT manufaktur di Batam", "need": "Pengajuan, data karyawan, stok, dan data produksi tersebar di banyak bagian.", "points": ["Pengajuan dan approval digital lewat email", "Manajemen HR dan karyawan", "Manajemen store dan stok material", "Stock take / inventory tahunan", "Quality control produk", "Label produksi produk"], "images": ["/portofolio/sistem-internal-inventory.webp", "/portofolio/sistem-internal-ecr.webp"] },
+    { "title": "Aplikasi Stok Gudang", "platform": "Android", "client_label": "Salah satu PT manufaktur di Batam", "need": "Petugas gudang perlu mencatat barang langsung di rak, bukan kembali ke komputer.", "points": ["Barang masuk, keluar, dan pindah lokasi", "Cek stok cukup dengan scan QR", "Notifikasi saat ada permintaan barang"], "images": ["/portofolio/stok-gudang-beranda.webp", "/portofolio/stok-gudang-cek-stok.webp"] },
+    { "title": "Aplikasi Hitung Fisik Stok", "platform": "Android", "client_label": "Salah satu PT manufaktur di Batam", "need": "Stock take tahunan butuh pembagian tugas yang jelas dan pemeriksaan ulang.", "points": ["Untuk stock take / inventory tahunan", "Tugas hitung terbagi per orang dan lokasi", "Selisih dengan sistem langsung terlihat", "Hasil diperiksa dan disetujui auditor"], "images": ["/portofolio/hitung-fisik-tugas.webp", "/portofolio/hitung-fisik-input.webp"] },
+    { "title": "Pengaduan Fasilitas Gedung", "platform": "Web", "client_label": "Salah satu instansi di Batam", "need": "Laporan kerusakan lewat chat dan telepon sulit dilacak.", "points": ["Lapor kerusakan lengkap dengan foto", "Status tiket terpantau sampai selesai", "Rekap dan penilaian untuk pengelola"], "images": ["/portofolio/pengaduan-admin.webp", "/portofolio/pengaduan-pegawai.webp"] },
+    { "title": "Pencatatan & Prediksi Panen", "platform": "Android", "client_label": "Petani dan toke sawit", "need": "Hasil timbang di lapangan perlu tercatat dan dirangkum supaya hasil berikutnya bisa diperkirakan.", "points": ["Terkoneksi dengan alat IoT di lapangan", "Riwayat timbang dan ringkasan produksi", "Grafik panen bulanan dan tahunan", "Prediksi dari riwayat, curah hujan, dan musim"], "images": ["/portofolio/sawit-analitik.webp", "/portofolio/sawit-prediksi.webp"] }
+  ],
+  "clients": [
+    { "name": "PT. Amber Karya", "logo": "/klien/amber-karya.png", "background": "light", "url": "" },
+    { "name": "Sweet Stockroom", "logo": "/klien/sweet-stockroom.webp", "background": "dark", "url": "" }
+  ],
+  "faqs": [
+    { "question": "Saya belum tahu butuh sistem apa. Harus mulai dari mana?", "answer": "Ceritakan saja alur kerja Anda sekarang dan bagian yang paling merepotkan. Dari situ kami bantu pilihkan sistem yang cocok." },
+    { "question": "Berapa biayanya?", "answer": "Tergantung fitur dan ruang lingkupnya. Setelah kebutuhannya jelas, Anda menerima penawaran tertulis berisi rincian pekerjaan dan biaya sebelum apa pun dikerjakan." },
+    { "question": "Berapa lama pengerjaannya?", "answer": "Tergantung ukuran sistemnya. Jadwal tiap tahap dicantumkan di penawaran, jadi Anda tahu kapan bisa mulai melihat hasilnya." },
+    { "question": "Bisakah sistemnya mengikuti cara kerja kami yang sekarang?", "answer": "Bisa. Sistem custom kami bangun dari alur kerja Anda, termasuk istilah, tahapan approval, dan laporan yang biasa dipakai." },
+    { "question": "Kenapa portofolionya tidak menyebut nama perusahaan?", "answer": "Data dan nama di balik setiap sistem milik klien kami. Tampilannya asli, tetapi angka, kode, dan nama orang di gambar adalah data contoh." }
+  ]
+}
