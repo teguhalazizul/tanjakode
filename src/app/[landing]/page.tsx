@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { MataMengikuti } from "@/components/kartun/hidup";
+import { BOS, Orang, tokohLayanan } from "@/components/kartun/orang";
 import { Float, Motion, Reveal, RiseTitle } from "@/components/motion";
 import { ProjectCard } from "@/components/project-card";
 import { ldJson, ORG_ID } from "@/lib/brand";
@@ -38,6 +40,7 @@ export default async function LandingPage({ params }: Props) {
   const wa = waLink(s.whatsapp, `${s.whatsapp_text}${l.wa}`);
   const work = projects.filter((p) => l.work.includes(p.title));
   const others = LANDINGS.filter((x) => x.slug !== l.slug);
+  const [spek, warna] = l.service ? tokohLayanan(l.service) : l.slug === "digitalisasi-proses-bisnis" ? [BOS, "#ffc53d"] as const : tokohLayanan(l.slug.includes("website") ? "Website Company Profile & Landing Page" : "Aplikasi Android Custom");
   const jsonLd = [{
     "@context": "https://schema.org", "@type": "Service", name: l.name, serviceType: l.name, description: l.description, url: `${SITE_URL}/${l.slug}`,
     areaServed: ["Batam", "Pekanbaru"], provider: { "@type": "ProfessionalService", "@id": ORG_ID, name: "Tanjakode", url: `${SITE_URL}/`, telephone: `+${s.whatsapp}`, image: `${SITE_URL}/og.png` },
@@ -48,18 +51,22 @@ export default async function LandingPage({ params }: Props) {
   return (
     <Motion>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
+      <MataMengikuti />
       <Header whatsapp={wa} />
       <main id="atas">
-        <section className="on-dark bg-navy pt-[72px]">
-          <div className="wrap py-20 lg:py-28">
-            <RiseTitle text={l.heading} className="max-w-4xl text-[clamp(2.4rem,5.6vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.04em] !text-ivory" />
+        <section className="overflow-hidden border-b-[3px] border-navy pt-[75px]" style={{ background: warna }}>
+          <div className="wrap grid items-end gap-x-10 lg:grid-cols-[1.5fr_1fr]">
+            <div className="pb-6 pt-14 lg:py-24">
+            <RiseTitle text={l.heading} className="max-w-4xl text-[clamp(2.4rem,4.9vw,4.25rem)] font-extrabold leading-[1.03] tracking-[-0.04em]" />
             <Float delay={0.45} from={24}>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#cdd5e0]">{l.intro}</p>
+              <p className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-navy">{l.intro}</p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-bright">Tanya lewat WhatsApp</a>
-                <a href="/#kontak" className="btn btn-ghost-dark">Isi formulir</a>
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ink">Tanya lewat WhatsApp</a>
+                <a href="/#kontak" className="btn btn-paper">Isi formulir</a>
               </div>
             </Float>
+            </div>
+            <svg viewBox="-215 -285 430 540" data-tokoh className="mx-auto block w-[62%] max-w-[420px] lg:w-full" aria-hidden="true"><g className="ayun" style={{ animationDuration: "1.2s" }}><Orang spek={spek} /></g></svg>
           </div>
         </section>
         {l.pains && (

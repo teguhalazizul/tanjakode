@@ -23,7 +23,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--color-ivory); }
+  html { scroll-behavior: smooth; scroll-padding-top: 92px; background: var(--color-ivory); }
   body { font-family: var(--font-sans); color: var(--color-charcoal); -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { font-family: var(--font-head); color: var(--color-navy); text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -42,6 +42,10 @@
   .btn:active { translate: 0 1px; }
   .btn-bright { background: var(--color-bright); color: var(--color-navy); }
   .btn-bright:hover { background: #5ce3d2; }
+  .btn-ink { background: var(--color-navy); color: var(--color-ivory); }
+  .btn-ink:hover { background: #17345c; }
+  .btn-paper { background: var(--color-raised); color: var(--color-navy); box-shadow: inset 0 0 0 3px var(--color-navy); }
+  .btn-paper:hover { background: #ffc53d; }
   .btn-teal { background: var(--color-teal); color: var(--color-ivory); }
   .btn-teal:hover { background: var(--color-teal-deep); }
   .btn-ghost-dark { border: 1px solid #3b5279; color: var(--color-ivory); }
@@ -61,4 +65,46 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---- dunia kartun Tanjakode ---- */
+@layer components {
+  .pupil { transform: translate(var(--mx, 0), var(--my, 2px)); transition: transform 0.12s linear; }
+  .kedip { transform-origin: 0 -8px; animation: kedip 4.6s infinite; }
+  .tokoh { cursor: pointer; }
+  li:nth-child(2n) .kedip, g.tokoh:nth-of-type(2n) .kedip { animation-delay: -1.7s; }
+  li:nth-child(3n) .kedip, g.tokoh:nth-of-type(3n) .kedip { animation-delay: -3.1s; }
+  .langkah { animation: langkah 0.9s ease-in-out infinite alternate; transform-origin: 0 0; }
+  .langkah-b { animation-delay: -0.9s; }
+  .ayun { animation: ayun 0.45s ease-in-out infinite alternate; }
+  .gerobak { animation: ayun 0.3s ease-in-out infinite alternate; }
+  .roda { animation: putar 2.4s linear infinite; transform-origin: 0 0; }
+  .jalan { animation: jalan 34s linear infinite; }
+  .awan { animation: awan 26s ease-in-out infinite alternate; }
+  .bendera { animation: bendera 1.4s ease-in-out infinite alternate; transform-origin: 176px 330px; }
+  .datang { animation: datang 1.7s var(--ease-climb) both; }
+  .balon, .muncul { animation: muncul 0.42s cubic-bezier(0.34, 1.7, 0.5, 1) both; }
+  .balon { transform-origin: 0 20px; }
+  .lompat { animation: lompat 0.42s ease-out infinite alternate; }
+  .gelisah { animation: gelisah 0.5s ease-in-out infinite alternate; }
+  .konfeti { position: absolute; top: -20px; width: 10px; height: 18px; border-radius: 2px; animation: konfeti 2.4s cubic-bezier(0.3, 0.1, 0.7, 1) both; }
+  .petak { border: 3px solid var(--color-navy); border-radius: var(--radius-lg); overflow: hidden; }
+  .petak svg { transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.5, 1); transform: translateY(5%); }
+  .group:hover .petak svg, .group:focus-visible .petak svg { transform: translateY(-3%) rotate(-3deg) scale(1.05); }
+}
+@keyframes kedip { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes langkah { from { transform: rotate(30deg); } to { transform: rotate(-30deg); } }
+@keyframes ayun { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@keyframes putar { to { transform: rotate(360deg); } }
+@keyframes jalan { to { transform: translateX(-1680px); } }
+@keyframes awan { from { transform: translateX(-30px); } to { transform: translateX(50px); } }
+@keyframes bendera { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@keyframes datang { from { transform: translateX(-1100px); } to { transform: translateX(0); } }
+@keyframes muncul { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes lompat { from { transform: translateY(18px); } to { transform: translateY(-14px); } }
+@keyframes gelisah { from { transform: rotate(-1.6deg) translateY(6px); } to { transform: rotate(1.6deg) translateY(6px); } }
+@keyframes konfeti { from { transform: translate(0, 0) rotate(0); opacity: 1; } 80% { opacity: 1; } to { transform: translate(var(--g), 620px) rotate(700deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kedip, .langkah, .ayun, .gerobak, .roda, .jalan, .awan, .bendera, .datang, .lompat, .gelisah, .balon, .muncul { animation: none !important; }
+  .konfeti { display: none; }
 }

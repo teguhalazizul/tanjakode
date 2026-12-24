@@ -1,6 +1,8 @@
 "use client";
-import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
+import { MotionConfig, motion, useScroll, useSpring, useTransform } from "motion/react";
 import { Fragment, useRef } from "react";
+import { MASKOT } from "@/components/kartun/orang";
+import { Pejalan } from "@/components/kartun/tanjakan";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -35,35 +37,20 @@ export function RiseTitle({ text, className }: { text: string; className?: strin
   );
 }
 
-const CARETS = 9;
-/** Deretan caret dari brand Tanjakode yang menanjak; yang terakhir adalah tanjak. */
-export function Climb({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 1440 420" className={className} aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-      {Array.from({ length: CARETS }, (_, i) => {
-        const x = 20 + i * 160, y = 385 - i * i * 5.2, last = i === CARETS - 1;
-        return (
-          <motion.path key={i} d={`M${x} ${y} l56 -76 l56 76${last ? ` M${x + 56} ${y - 76} l26 -21` : ""}`} fill="none"
-            stroke={last ? "#2dd4bf" : "#1b3357"} strokeWidth={22} strokeLinecap="round" strokeLinejoin="round"
-            initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ pathLength: { duration: 0.6, delay: 0.25 + i * 0.12, ease }, opacity: { duration: 0.01, delay: 0.25 + i * 0.12 } }} />
-        );
-      })}
-    </svg>
-  );
-}
-
 /** Garis menanjak yang tergambar mengikuti guliran halaman. */
 export function ScrollLine() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "end 0.35"] });
   const pathLength = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+  const left = useTransform(pathLength, [0, 1], ["0%", "91%"]);
+  const top = useTransform(pathLength, [0, 1], [218, -35]);
   return (
     <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-[280px] lg:block">
       <svg viewBox="0 0 1200 280" preserveAspectRatio="none" className="size-full overflow-visible">
-      <path d="M8 218 L1200 -60" stroke="#2f8d85" strokeWidth={3} vectorEffect="non-scaling-stroke" fill="none" />
-      <motion.path d="M8 218 L1200 -60" stroke="#f7f4ec" strokeWidth={3} vectorEffect="non-scaling-stroke" fill="none" style={{ pathLength }} />
+      <path d="M8 218 L1200 -60" stroke="#0b1f3a" strokeOpacity={0.25} strokeWidth={5} vectorEffect="non-scaling-stroke" fill="none" />
+      <motion.path d="M8 218 L1200 -60" stroke="#0b1f3a" strokeWidth={5} vectorEffect="non-scaling-stroke" fill="none" style={{ pathLength }} />
       </svg>
+      <motion.div className="absolute" style={{ left, top }}><svg viewBox="-300 -810 600 830" data-tokoh className="block w-[136px] -translate-y-full overflow-visible"><Pejalan spek={MASKOT} celana="#0f766e" x={0} s={1} tangan="M118 214 L236 236" /></svg></motion.div>
     </div>
   );
 }

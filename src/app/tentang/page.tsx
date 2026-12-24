@@ -2,6 +2,8 @@ import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { MataMengikuti } from "@/components/kartun/hidup";
+import { MASKOT, Orang } from "@/components/kartun/orang";
 import { Float, Motion, Reveal, RiseTitle } from "@/components/motion";
 import { brandGraph, ldJson, ORG_ID } from "@/lib/brand";
 import { getContent } from "@/lib/content";
@@ -40,14 +42,18 @@ export default async function About() {
   return (
     <Motion>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(jsonLd)} />
+      <MataMengikuti />
       <Header whatsapp={wa} />
       <main id="atas">
-        <section className="on-dark bg-navy pt-[72px]">
-          <div className="wrap py-20 lg:py-28">
-            <RiseTitle text="Tentang Tanjakode" className="max-w-4xl text-[clamp(2.4rem,5.6vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.04em] !text-ivory" />
+        <section className="overflow-hidden border-b-[3px] border-navy bg-bright pt-[75px]">
+          <div className="wrap grid items-end gap-x-10 lg:grid-cols-[1.5fr_1fr]">
+            <div className="pb-6 pt-14 lg:py-24">
+            <RiseTitle text="Tentang Tanjakode" className="max-w-4xl text-[clamp(2.4rem,5.6vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.04em]" />
             <Float delay={0.45} from={24}>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#cdd5e0]">Tanjakode adalah Software House di Batam &amp; Pekanbaru. Kami membangun website, aplikasi Android, ERP, CRM, aplikasi kasir, dan sistem custom untuk usaha yang ingin prosesnya lebih rapi.</p>
+              <p className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-navy">Tanjakode adalah Software House di Batam &amp; Pekanbaru. Kami membangun website, aplikasi Android, ERP, CRM, aplikasi kasir, dan sistem custom untuk usaha yang ingin prosesnya lebih rapi.</p>
             </Float>
+            </div>
+            <svg viewBox="-215 -285 430 540" data-tokoh className="mx-auto block w-[62%] max-w-[420px] lg:w-full" aria-hidden="true"><g className="ayun" style={{ animationDuration: "1.2s" }}><Orang spek={MASKOT} /></g></svg>
           </div>
         </section>
         <section className="py-20 lg:py-28">

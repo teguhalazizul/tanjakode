@@ -2,6 +2,8 @@ import { Check } from "lucide-react";
 import { Browser, Phone } from "@/components/devices";
 import type { Project } from "@/lib/types";
 
+const LATAR = ["#2dd4bf", "#ffc53d", "#f783ac", "#74c0fc", "#ff9d76"];
+
 function Stage({ project }: { project: Project }) {
   const shots = project.images.slice(0, 2);
   if (project.platform === "Android") {
@@ -24,7 +26,7 @@ function Stage({ project }: { project: Project }) {
 
 export function ProjectCard({ project: p, index: i }: { project: Project; index: number }) {
   return (
-    <article style={{ "--i": i } as React.CSSProperties} className="stack-card grid overflow-hidden rounded-lg border border-line bg-raised lg:h-[540px] lg:grid-cols-[1fr_1.25fr]">
+    <article style={{ "--i": i } as React.CSSProperties} className="stack-card grid overflow-hidden rounded-lg border-[3px] border-navy bg-raised lg:h-[540px] lg:grid-cols-[1fr_1.25fr]">
       <div className="flex flex-col p-7 sm:p-10">
         <p className="text-sm font-medium text-teal">{p.platform}{p.client_label && ` untuk ${p.client_label.charAt(0).toLowerCase()}${p.client_label.slice(1)}`}</p>
         <h3 className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-3xl">{p.title}</h3>
@@ -35,7 +37,7 @@ export function ProjectCard({ project: p, index: i }: { project: Project; index:
           ))}
         </ul>
       </div>
-      <div className={`min-h-0 overflow-hidden ${i % 2 ? "bg-teal" : "bg-navy"}`}><Stage project={p} /></div>
+      <div className="min-h-0 overflow-hidden border-t-[3px] border-navy lg:border-l-[3px] lg:border-t-0" style={{ background: LATAR[i % LATAR.length] }}><Stage project={p} /></div>
     </article>
   );
 }
